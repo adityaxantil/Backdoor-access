@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Backdoor Access</title>
+  <style>
+    body {
+      margin: 0;
+      color: #f00;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .login-video, .chat-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    #login {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    #chat {
+      background: #111;
+      background-size: cover;
+      display: none;
+      height: 100vh;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    input {
+      background: #111;
+      border: 1px solid #f00;
+      color: #f00;
+      padding: 10px;
+      margin: 5px;
+    }
+
+    button {
+      background: #111;
+      border: 1px solid #f00;
+      color: #f00;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    #messages {
+      padding: 10px;
+      overflow-y: scroll;
+      flex-grow: 1;
+    }
+
+    .msg {
+      margin-bottom: 5px;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #111;
+      border-right: 2px solid #f00;
+      height: 100%;
+      overflow-y: auto;
+      color: #0f0;
+      display: none;
+      flex-shrink: 0;
+      flex-direction: column;
+    }
+
+    .sidebar h3 {
+      padding: 10px;
+      margin: 0;
+      background: #222;
+    }
+
+    .members-layout {
+      display: flex;
+      height: 100%;
+      flex-grow: 1;
+    }
+
+    .msg-box {
+      display: flex;
+      padding: 10px;
+      background: #111;
+    }
+
+    .msg-box input {
+      flex-grow: 1;
+    }
+
+    /* Scrolling text styles */
+    .scrolling-text {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .scrolling-text span {
+      display: inline-block;
+      padding-left: 100%;
+      font-size: 3rem;
+      font-weight: bold;
+      color: #0f0;
+      text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+      animation: scrollText 8s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login background video -->
+  <video autoplay muted loop class="login-video">
+    <source src="https://static.vecteezy.com/system/resources/previews/036/156/614/mp4/animation-of-red-binary-coding-digital-binary-computer-code-free-video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div id="login">
+    <!-- Scrolling Text Overlay -->
+    <div class="scrolling-text" data-text="BACKDOOR ACCESS">
+      <span></span>
+    </div>
+
+    <h1>Enter Terminal ID</h1>
+    <input type="text" id="username" placeholder="Enter ID" />
+    <input type="password" id="accessKey" placeholder="Access Key" />
+    <button onclick="login()">Access</button>
+    <p id="error" style="color: red; margin-top: 10px;"></p>
+  </div>
+
+  <div id="chat">
+    <!-- Chat background video -->
+    <video autoplay muted loop class="chat-video">
+      <source src="https://motionbgs.com/media/3367/anonymous-mask.960x540.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#111;padding:10px;">
+      <button onclick="toggleSidebar()">Show/Hide Members</button>
+      <h2>Backdoor Access ⚠️</h2>
+    </div>
+    <div class="members-layout">
+      <div class="sidebar" id="sidebar">
+        <h3> Online (279)</h3>
+        <ul id="members"></ul>
+      </div>
+      <div id="messages" style="flex-grow:1;"></div>
+    </div>
+    <div class="msg-box">
+      <input type="text" id="messageInput" placeholder="⚠Type a your messages⚠" />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script>
+    // Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyAMkOpEUd_a-uBpQ-b8JMBO3i_If9r5w6o",
+      authDomain: "onion-91953.firebaseapp.com",
+      databaseURL: "https://onion-91953-default-rtdb.firebaseio.com",
+      projectId: "onion-91953",
+      storageBucket: "onion-91953.appspot.com",
+      messagingSenderId: "987109878668",
+      appId: "1:987109878668:web:656de599a7ef498e1e04a9",
+      measurementId: "G-CYB5JPRR3T"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let user;
+
+    function login() {
+      const key = document.getElementById('accessKey').value.trim();
+      user = document.getElementById('username').value.trim();
+
+      if (user.length > 1 && key === 'void_access#333') {
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('chat').style.display = 'flex';
+
+        const loginVideo = document.querySelector('.login-video');
+        if (loginVideo) loginVideo.style.display = 'none';
+
+        loadMembers();
+
+        db.ref("messages").on("child_added", snap => {
+          const msg = snap.val();
+          const m = document.createElement('div');
+          m.className = 'msg';
+          m.textContent = `${msg.user} : ${msg.text}`;
+
+          if (user === "ad1tya@369") {
+            const delBtn = document.createElement('span');
+            delBtn.textContent = " [x]";
+            delBtn.style.marginLeft = "10px";
+            delBtn.style.color = "#f00";
+            delBtn.style.cursor = "pointer";
+            delBtn.style.fontWeight = "bold";
+            delBtn.onclick = () => {
+              db.ref("messages/" + snap.key).remove();
+              m.remove();
+            };
+            m.appendChild(delBtn);
+          }
+
+          document.getElementById('messages').appendChild(m);
+          document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+        });
+
+      } else {
+        document.getElementById('error').textContent = "❌ Invalid ID or Access Key";
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      if (text) {
+        db.ref("messages").push({
+          user: user === "ad1tya@369" ? "ad1tya@369{Admin}" : user,
+          text: text,
+          time: Date.now()
+        });
+        input.value = '';
+      }
+    }
+
+    function toggleSidebar() {
+      const s = document.getElementById('sidebar');
+      s.style.display = s.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function loadMembers() {
+      const memList = document.getElementById('members');
+      const fakeNames = [
+        "zeroXploit", "nmap_boy", "injector69", "h4x0r_l33t", "ghostShell",
+        "red_viper", "proxyWolf", "admin_bypass", "payloadKing", "codePhantom",
+        "torMaster", "exitNodeX", "botnetBeast", "cyberVenom", "sn1fferX",
+        "nullByte0", "hexInjector", "creepwareGhost", "rootCraft", "shadowRoot",
+        "exploitHound", "darknetWolf", "zipCracker", "backtrace", "sys32killer",
+        "dnsPoison", "leakXman", "netSpoof", "traceBurner", "quantumVoid"
+      ];
+      const shuffled = fakeNames.sort(() => 0.5 - Math.random()).slice(0, 278);
+      [user, ...shuffled].forEach(name => {
+        const li = document.createElement('li');
+        li.textContent = name === "ad1tya@369" ? "ad1tya@369{Admin}" : name;
+        memList.appendChild(li);
+      });
+    }
+
+    // Scrolling text dynamic content
+    const scrollEl = document.querySelector('.scrolling-text');
+    const textSpan = scrollEl.querySelector('span');
+    textSpan.textContent = scrollEl.dataset.text;
+  </script>
+</body>
+</html>
